@@ -1,6 +1,6 @@
 // 1. ALMACENAMIENTO DE SESIÓN INTELIGENTE Y CONEXIÓN A SUPABASE
-const SUPABASE_URL = 'https://wbcqzldpeexatvyetxsi.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_BWJlwad77WFtnz6QXm3h0A_toOzvtOI';
+const SUPABASE_URL = 'https://teqnqybmvikwsvegtcrh.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_aM2kk5D9_ARa2gZnHZELzQ_p89AyrNQ';
 
 // Si "Mantener sesión iniciada" no está marcado, usa sessionStorage (se borra al cerrar el navegador)
 const customAuthStorage = {
