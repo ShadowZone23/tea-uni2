@@ -1,0 +1,39 @@
+TEA UNIDOS LIMACHE — PROTOTIPO VISUAL DE FICHAS CLÍNICAS
+
+ESTADO: maqueta frontend. Solo datos inventados. No apto para información real.
+
+CÓMO ABRIR
+1. Descarga y descomprime la carpeta.
+2. Abre la carpeta en Visual Studio Code.
+3. Abre index.html directamente en el navegador o instala la extensión Live Server y selecciona “Open with Live Server”.
+4. Navega por Resumen, Expedientes, Agenda clínica, Evoluciones, Objetivos terapéuticos, Evaluaciones y Trabajo interdisciplinario.
+
+ARCHIVOS
+- index.html: estructura principal.
+- css/styles.css: diseño visual adaptable.
+- js/app.js: navegación y datos de demostración en memoria.
+
+LO QUE YA PERMITE
+- Visualizar un panel principal y tarjetas de resumen.
+- Ver una lista de expedientes ficticios y filtrar por alias/código y especialidad.
+- Abrir una ficha general de ejemplo y recorrer pestañas por especialidad.
+- Visualizar ejemplos de agenda, evoluciones, objetivos y evaluación.
+- Adaptarse a pantallas de escritorio y móviles.
+
+LO QUE TODAVÍA NO HACE
+- No existe login ni autenticación.
+- No existe base de datos ni guardado persistente.
+- No hay CRUD real; los botones muestran avisos de funciones futuras.
+- No hay control de acceso por rol/profesional ni auditoría.
+- No se cargan archivos ni documentos.
+
+SEGURIDAD
+NO introducir nombres reales, RUT, fechas de nacimiento reales, diagnósticos, teléfonos, informes ni ningún dato de niños o familias. El prototipo no tiene autenticación ni permisos. Antes de conectar una base de datos o utilizar información real, se debe diseñar y probar autenticación, autorización en servidor, separación de datos clínicos, cifrado, auditoría, respaldos/restauración y cumplimiento de la normativa chilena aplicable.
+
+SIGUIENTE ETAPA PROPUESTA
+1. Validar visualmente la estructura con el equipo clínico.
+2. Acordar los campos de la ficha general y los campos específicos por especialidad.
+3. Diseñar el modelo de datos y los permisos por usuario y por paciente.
+4. Implementar login seguro y autorización del lado servidor.
+5. Implementar CRUD con historial/versionado y auditoría.
+6. Probar todo con datos ficticios antes de migrar registros reales.

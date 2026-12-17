@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b43">
+  <title>TEA Unidos Limache | Sistema Clínico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- PANTALLA DE INICIO DE SESIÓN -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark">tu<span>+</span></span>
+        <div>
+          <strong>TEA Unidos</strong>
+          <small>LIMACHE</small>
+        </div>
+      </div>
+      <h1>Ingreso al sistema</h1>
+      <p>Escribe tu correo y contraseña asignados por la corporación.</p>
+
+      <!-- Aviso visible cuando se cierra sesión o expira por inactividad -->
+      <div class="login-notice hidden" id="loginNotice" role="alert"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Correo electrónico</label>
+          <input type="email" id="loginEmail" class="field-input" placeholder="nombre@teaunidos.cl" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Contraseña</label>
+          <input type="password" id="loginPassword" class="field-input" placeholder="••••••••" required>
+        </div>
+
+        <label class="remember-row" for="rememberMe">
+          <input type="checkbox" id="rememberMe">
+          <span>Mantener sesión iniciada en este equipo</span>
+        </label>
+
+        <button type="submit" class="btn login-btn" id="loginSubmit">Entrar al sistema</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APLICACIÓN PRINCIPAL -->
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#inicio" id="brandHome">
+        <span class="brand-mark">tu<span>+</span></span>
+        <span class="brand-name">TEA Unidos<small>LIMACHE</small></span>
+      </a>
+
+      <div class="nav-label">MENÚ PRINCIPAL</div>
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal"></nav>
+
+      <div class="sidebar-bottom">
+        <div class="role-info-card">
+          <strong>Sesión protegida</strong>
+          <p id="sidebarRoleText">Conectado a la base de datos.</p>
+        </div>
+        <div class="user-mini">
+          <div class="avatar" id="userAvatar">TU</div>
+          <div>
+            <strong id="userName">Cargando...</strong>
+            <small id="userRoleLabel">Usuario</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+          <div class="crumb">
+            <span>TEA Unidos</span>
+            <b>/</b>
+            <strong id="crumbCurrent">Inicio</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="role-badge" id="topbarRoleBadge">Conectado</span>
+          <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page-heading">
+          <div>
+            <h1 id="pageTitle">Cargando...</h1>
+            <p id="pageDescription"></p>
+          </div>
+          <div class="date-chip">
+            <span>◷</span>
+            <span id="todayLabel">Hoy</span>
+          </div>
+        </section>
+
+        <section id="viewRoot" class="view-stage" aria-live="polite"></section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Ventana modal reutilizable -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="modal-step-tag" id="modalTag">REGISTRO</span>
+          <h2 id="modalTitle">Nuevo registro</h2>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
