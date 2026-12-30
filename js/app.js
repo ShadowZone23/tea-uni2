@@ -1126,6 +1126,12 @@ function openAgendaModal(existingApp = null, defaults = {}) {
       <label>Profesional que atiende *</label>
       <select class="field-input" id="aProf">${profOptions}</select>
     </div>
+    <div class="form-group" style="margin-top: 12px;">
+      <label class="remember-row" for="aRepeat">
+        <input type="checkbox" id="aRepeat">
+        <span>🔄 Repetir esta misma hora todos los días martes (por los próximos 2 meses)</span>
+      </label>
+    </div>
   `;
 
   const startInput = $('#aTime');
