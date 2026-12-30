@@ -379,10 +379,14 @@ async function refreshAllData() {
     .order('nombre', { ascending: true });
   professionalsList = profsData || [];
 
-  const { data: ninosData } = await sb
-    .from('ninos')
-    .select('*')
-    .order('creado_en', { ascending: false });
+  let query = sb.from('ninos').select('*').order('creado_en', { ascending: false });
+
+  // Si el usuario es un profesional, filtramos para que solo vea sus niños asignados
+  if (currentProfile && currentProfile.rol === 'profesional') {
+    query = query.contains('profesionales_asignados', [currentUser.id]);
+  }
+
+  const { data: ninosData } = await query;
   patientsList = ninosData || [];
 
   if (!isSec) {
