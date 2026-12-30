@@ -1173,6 +1173,9 @@ function openAgendaModal(existingApp = null, defaults = {}) {
   const saveBtn = createBtn(isEdit ? '✓ Guardar cambios' : '✓ Agendar hora', 'btn-save', async () => {
     const profSelect = $('#aProf');
     const selectedOption = profSelect.options[profSelect.selectedIndex];
+    
+    // --- AQUÍ PEGAS EL BLOQUE NUEVO ---
+    const repeatWeekly = $('#aRepeat') ? $('#aRepeat').checked : false;
     const startVal = startInput.value || '10:00';
     const endVal = endInput.value || addMinutesToTime(startVal, 45);
 
@@ -1181,6 +1184,39 @@ function openAgendaModal(existingApp = null, defaults = {}) {
       return;
     }
 
+    // Si está marcado para repetir semanalmente (estilo Google Calendar)
+    if (repeatWeekly && !isEdit) {
+      let baseDate = new Date($('#aDate').value || initDate);
+      
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Generando agenda recurrente...';
+
+      // Creamos las citas para las próximas 8 semanas (2 meses)
+      for (let i = 0; i < 8; i++) {
+        let citaDate = new Date(baseDate);
+        citaDate.setDate(baseDate.getDate() + (i * 7)); // Sumar 7 días por cada semana
+
+        const payloadRecurrente = {
+          nino_id: $('#aPatient').value,
+          fecha: toISODate(citaDate),
+          hora: startVal,
+          hora_fin: endVal,
+          especialidad: selectedOption.dataset.spec || 'Terapia',
+          sala: $('#aRoom').value.trim() || 'Sala 1',
+          profesional_nombre: profSelect.value
+        };
+
+        await sb.from('agenda').insert(payloadRecurrente);
+      }
+
+      closeModal();
+      showToast('¡Horas recurrentes agendadas con éxito por 2 meses!');
+      await refreshAllData();
+      return;
+    }
+    // ----------------------------------
+
+    // Guardado normal (para una sola cita o edición)
     const payload = {
       nino_id: $('#aPatient').value,
       fecha: $('#aDate').value || initDate,
