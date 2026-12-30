@@ -1186,15 +1186,17 @@ function openAgendaModal(existingApp = null, defaults = {}) {
 
     // Si está marcado para repetir semanalmente (estilo Google Calendar)
     if (repeatWeekly && !isEdit) {
-      let baseDate = new Date($('#aDate').value || initDate);
+      // Obtenemos la fecha seleccionada asegurando que no haya desfase horario
+      const rawDateStr = $('#aDate').value || initDate;
+      const [year, month, day] = rawDateStr.split('-').map(Number);
       
       saveBtn.disabled = true;
       saveBtn.textContent = 'Generando agenda recurrente...';
 
-      // Creamos las citas para las próximas 8 semanas (2 meses)
+      // Creamos las citas para las próximas 8 semanas (2 meses) exactas
       for (let i = 0; i < 8; i++) {
-        let citaDate = new Date(baseDate);
-        citaDate.setDate(baseDate.getDate() + (i * 7)); // Sumar 7 días por cada semana
+        // Creamos la fecha sumando 7 días por cada semana (i)
+        let citaDate = new Date(year, month - 1, day + (i * 7));
 
         const payloadRecurrente = {
           nino_id: $('#aPatient').value,
