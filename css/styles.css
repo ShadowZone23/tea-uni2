@@ -801,6 +801,9 @@ body {
   background: var(--paper);
   width: 100%;
   max-width: 540px;
+  max-height: 90vh; /* Limita la altura al 90% de la pantalla */
+  display: flex;
+  flex-direction: column;
   border-radius: 18px;
   box-shadow: var(--shadow-lg);
   overflow: hidden;
@@ -850,6 +853,8 @@ body {
 
 .modal-body {
   padding: 22px 24px 24px;
+  overflow-y: auto; /* Activa el scroll interno si el contenido es largo */
+  max-height: calc(90vh - 80px); /* Deja espacio para el título del modal */
 }
 
 .step-bar {
