@@ -1183,6 +1183,22 @@ function openAgendaModal(existingApp = null, defaults = {}) {
       showToast('La hora de término debe ser posterior a la de inicio.');
       return;
     }
+    const patientId = $('#aPatient').value;
+    const dateVal = $('#aDate').value || initDate;
+
+    const { data: citasExistentes, error: errCheck } = await sb
+      .from('agenda')
+      .select('*')
+      .eq('nino_id', patientId)
+      .eq('fecha', dateVal)
+      .eq('hora', startVal);
+
+    if (citasExistentes && citasExistentes.length > 0) {
+      showToast('⚠️ Este niño ya tiene una terapia agendada a esta misma hora.');
+      saveBtn.disabled = false;
+      saveBtn.textContent = isEdit ? '✓ Guardar cambios' : '✓ Agendar hora';
+      return; // Detiene el proceso para que no se duplique
+    }
 
     // Si está marcado para repetir semanalmente (estilo Google Calendar)
     if (repeatWeekly && !isEdit) {
